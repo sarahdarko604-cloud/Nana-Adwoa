@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nana Adwoa 🎉</title>
+<style>
+  body{
+    margin:0;text-align:center;font-family:Arial,sans-serif;
+    background-image: url('her-photo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    padding:20px;
+    color:#fff;
+  }
+  .overlay{
+    background: rgba(0,0,0,0.55);
+    min-height: 100vh;
+    margin: -20px;
+    padding: 20px;
+  }
+  .card{background: rgba(255,255,255,0.95); color:#333; max-width:420px; margin:20px auto; padding:30px 20px; border-radius:25px; box-shadow:0 15px 40px rgba(0,0,0,0.4)}
+  h1{color:#ff4d6d;font-size:34px;margin:5px}
+  h2{color:#ff8fa3;font-size:26px}
+  .small-photo{width:140px;height:140px;object-fit:cover;border-radius:50%;border:5px solid #ff4d6d}
+  .lyrics{font-style:italic;color:#777;font-size:18px;line-height:1.6}
+  .btn{background:#ff4d6d;color:white;border:none;padding:16px 25px;font-size:18px;border-radius:30px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="overlay">
+
+<!-- SONG 1: Your song from video -->
+<audio id="music" loop playsinline preload="auto">
+  <source src="birthday-song.mp3" type="audio/mpeg">
+  <source src="song.mp4" type="video/mp4">
+</audio>
+
+<!-- SONG 2: Happy Birthday Instrumental - PUBLIC DOMAIN, NO COPYRIGHT -->
+<audio id="birthdayMusic" loop playsinline preload="auto">
+  <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/02/Happy_Birthday_to_You.ogg/Happy_Birthday_to_You.ogg.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>🎉 Happy Birthday 🎉</h1>
+  <h2>,<br>Nana Adwoa!</h2>
+
+  <img class="small-photo" src="her-photo.jpg" alt="Nana Adwoa">
+
+    
+  
+  
+
+  <p style="font-size:18px; line-height:1.6;">
+    Today is all about YOU, Nana Adwoa! 🥳<br>
+    Thank you for being such an amazing friend.<br>
+    I wish you happiness, love, blessings and all the good things this year!
+  </p>
+
+  <p><b>...... Wisdom</b> </p>
+
+  <button class="btn" onclick="playMusic()">▶️ Tap To Play Music + Surprise ❤️</button>
+  <p id="surprise" style="display:none;font-size:20px;color:#ff4d6d;margin-top:15px;">🎉 Nana Adwoa, you are loved, you are special, and you are celebrated today! 🎉</p>
+  <p style="font-size:13px;color:#999;margin-top:10px;">Tap anywhere if music doesn't start</p>
+</div>
+
+</div>
+<script>
+  function playMusic(){
+    var m = document.getElementById('music');
+    var b = document.getElementById('birthdayMusic');
+    m.play().catch(function(){});
+    b.play().catch(function(){});
+    document.getElementById('surprise').style.display='block';
+  }
+  window.addEventListener('load', function(){
+    var m = document.getElementById('music');
+    var b = document.getElementById('birthdayMusic');
+    m.play().catch(function(){});
+    b.play().catch(function(){});
+  });
+  document.addEventListener('click', function(){
+    document.getElementById('music').play().catch(function(){});
+    document.getElementById('birthdayMusic').play().catch(function(){});
+  });
+  document.addEventListener('touchstart', function(){
+    document.getElementById('music').play().catch(function(){});
+    document.getElementById('birthdayMusic').play().catch(function(){});
+  });
+
+  const emojis = ['🎉','🎂','❤️','✨','🎈'];
+  for(let i=0;i<60;i++){
+    let c = document.createElement('div');
+    c.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    c.style.position='fixed'; c.style.left=Math.random()*100+'vw'; c.style.top=Math.random()*100+'vh'; c.style.fontSize='22px'; c.style.zIndex='999';
+    document.body.appendChild(c);
+  }
+</script>
+</body>
+</html>
